@@ -26,8 +26,14 @@ def signup(request):
                 user.save()
                 return HttpResponse('Usuario creado satisfactoriamente')
             except:
-                return HttpResponse('El usuario ya existe')
-        return HttpResponse('La contraseñas no coinciden')
+                return render(request, 'signup.html', {
+                    "form": UserCreationForm,
+                    "error": "El usuario ya existe"
+                })
+        return render(request, 'signup.html', {
+            "form": UserCreationForm,
+            "error": "La contraseñas no coinciden"
+        })
 
         
     
