@@ -1,6 +1,8 @@
 from django.shortcuts import render
 # Forms
 from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
+from django.http import HttpResponse
 # Create your views here.
 
 def home(request):
@@ -9,12 +11,23 @@ def home(request):
 def signup(request):
 
     if request.method == 'GET':
-        print('Enviando formulario...')
-    else:
-        print(request.POST)
-        print('Obteniendo datos...')
-
-    return render(request, 'signup.html', {
+        return render(request, 'signup.html', {
         "form": UserCreationForm
     })
+    else:
+        print('Obteniendo datos...')
+        print(request.POST)
+        if request.POST['password1'] == request.POST['password2']:
+            try:
+                user = User.objects.create_user(
+                    username=request.POST['username'],
+                    password=request.POST['password1']
+                )
+                user.save()
+                return HttpResponse('Usuario creado satisfactoriamente')
+            except:
+                return HttpResponse('El usuario ya existe')
+        return HttpResponse('La contraseñas no coinciden')
+
+        
     
